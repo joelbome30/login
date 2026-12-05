@@ -54,8 +54,14 @@
             return;
         }
 
-        const { error } = await registro(correo, contraseña);
-        alert(error ? error.message : "Enviado");
+        const { data, error } = await registro(correo, contraseña);
+        if (error) {
+            alert("No se pudo completar el registro. " + error.message);
+        } else if (data.session) {
+            alert("Cuenta creada. Ya iniciaste sesión.");
+        } else {
+            alert("Registro completado. Revisa tu correo para confirmar la cuenta.");
+        }
     });
 
     login_obj.addEventListener("click", async (evento) => {
@@ -66,7 +72,7 @@
         const contraseña = contraseña_obj.value;
 
         const { error } = await login(correo, contraseña);
-        alert(error ? error.message : "Enviado");
+        alert(error ? "No se pudo iniciar sesión. " + error.message : "Sesión iniciada correctamente.");
     });
         </script>
     </body>
