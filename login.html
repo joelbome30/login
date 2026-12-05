@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Acceso · AcademiaXYZ</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main>
+            <header>
+                <h1>AcademiaXYZ</h1>
+                <nav>
+                    <a href="./index.html">Inicio</a>
+                    <a href="./login.html">Iniciar sesión</a>
+                    <a class="enlace-vista" role="link" aria-disabled="true">Vista</a>
+                    <span class="avatar" role="img" aria-label="Perfil sin sesión"></span>
+                </nav>
+            </header>
+            <section>
+                <form id="login" method="post" aria-labelledby="titulo-login">
+                    <h2 id="titulo-login">Iniciar sesión</h2>
+                    <div class="group">
+                        <label for="login-correo">Correo</label>
+                        <input id="login-correo" name="email" type="email" autocomplete="username" required>
+                    </div>
+                    <div class="group">
+                        <label for="login-clave">Contraseña</label>
+                        <input id="login-clave" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" id="iniciar_sesion">Iniciar sesión</button>
+                    <button type="submit" id="register">Registrarse</button>
+                </form>
+            </section>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="./script.js"></script>
+        <script>
+    const formulario = document.getElementById("login");
+    const correo_obj = document.getElementById("login-correo");
+    const contraseña_obj = document.getElementById("login-clave");
+    const register_obj = document.getElementById("register");
+    const login_obj = document.getElementById("iniciar_sesion");
+
+    register_obj.addEventListener("click", async (evento) => {
+        evento.preventDefault();
+        if (!formulario.reportValidity()) return;
+
+        const correo = correo_obj.value;
+        const contraseña = contraseña_obj.value;
+
+        if (contraseña.length < 6) {
+            alert("La contraseña debe tener al menos 6 caracteres.");
+            return;
+        }
+
+        const { error } = await registro(correo, contraseña);
+        alert(error ? error.message : "Enviado");
+    });
+
+    login_obj.addEventListener("click", async (evento) => {
+        evento.preventDefault();
+        if (!formulario.reportValidity()) return;
+
+        const correo = correo_obj.value;
+        const contraseña = contraseña_obj.value;
+
+        const { error } = await login(correo, contraseña);
+        alert(error ? error.message : "Enviado");
+    });
+        </script>
+    </body>
+</html>

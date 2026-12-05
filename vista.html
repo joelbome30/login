@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Vista · AcademiaXYZ</title>
+		<link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+		<main>
+            <header>
+                <h1>AcademiaXYZ</h1>
+				<nav>
+					<a href="./index.html">Inicio</a>
+					<a href="./login.html">Iniciar Sesion</a>
+				    <a class="enlace-vista" role="link" aria-disabled="true" aria-current="page">Vista</a>
+				    <span class="avatar" role="img" aria-label="Perfil sin sesión"></span>
+				</nav>
+            </header>
+			<section id="vista-privada" hidden>
+                <h1>Vista</h1>
+                <p>Has iniciado sesión.</p>
+            </section>
+		</main>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="./script.js"></script>
+    </body>
+</html>

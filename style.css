@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 12px;
+    background-color: #dbe7ef;
+    color: #253542;
+    font: 12px Tahoma, Verdana, sans-serif;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Cabecera común */
+header {
+    margin-bottom: 16px;
+    border: 1px solid #385b75;
+    background: linear-gradient(#fafdff, #d7e7f3);
+    box-shadow: 1px 2px 3px #203c5350;
+}
+
+header h1 {
+    margin: 0;
+    padding: 10px;
+    font-size: 20px;
+    text-shadow: 0 1px white;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 8px;
+    border-top: 1px solid #385b75;
+    background: linear-gradient(#7897ae, #526e86 49%, #365168 50%, #41657f);
+}
+
+nav a:first-child {
+    margin-right: auto;
+    padding: 3px 6px;
+    color: white;
+}
+
+nav a:first-child:focus-visible {
+    outline-color: white;
+}
+
+/* Portada */
+section > h1 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+section:has(> h1) {
+    padding: 12px;
+    border: 1px solid #809bad;
+    background: linear-gradient(#edf3f8, #fbfcfd);
+}
+
+/* Formularios */
+form {
+    display: grid;
+    gap: 6px;
+    max-width: 326px;
+    margin: 0 auto 10px;
+    padding: 10px;
+    border: 1px solid #809bad;
+    border-radius: 3px;
+    background: linear-gradient(#edf3f8, #fbfcfd 34%);
+    box-shadow: inset 0 0 0 1px white, 1px 2px 3px #203c5350;
+}
+
+/* Los formularios pendientes aparecen cuando tengan campos. */
+form:not(:has(> *)) {
+    display: none;
+}
+
+.group {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 20px;
+    padding: 2px 4px;
+    border: 1px solid #9aaab6;
+    border-top-color: #697f91;
+    border-radius: 0;
+    background: linear-gradient(#e8edf2, white 32%);
+    color: #182b3a;
+    font: inherit;
+}
+
+/* Los enlaces principales y el botón usan el mismo bisel. */
+button,
+nav a:not(:first-child),
+section > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    min-height: 22px;
+    padding: 1px 8px;
+    border: 1px solid #3c7fb1;
+    border-radius: 3px;
+    background: linear-gradient(#fafafa, #ececec 49%, #d7d7d7 50%, #e5e5e5);
+    box-shadow: inset 0 0 0 1px #f8fcff;
+    color: #17232d;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+form button {
+    justify-self: end;
+}
+
+button:hover,
+nav a:not(:first-child):hover,
+section > a:hover {
+    border-color: #2878aa;
+    background: linear-gradient(#f1faff, #e1f3ff 49%, #b4ddf5 50%, #d9f5ff);
+}
+
+button:active,
+nav a:not(:first-child):active,
+section > a:active {
+    background: linear-gradient(#d8edf9, #b7dbef 49%, #94c7e5 50%, #c3e5f8);
+    box-shadow: inset 0 1px 3px #54829c;
+}
+
+:focus-visible {
+    outline: 2px solid #245d83;
+    outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+    .group {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    input,
+    select {
+        font-size: 16px;
+    }
+}
+
+form h2 {
+    margin: 0 0 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #809bad;
+    font-size: 13px;
+}
+
+output:empty {
+    display: none;
+}
+
+nav .enlace-vista[aria-disabled="true"] {
+    border-color: #9aaab6;
+    background: #e6ebef;
+    color: #566775;
+    cursor: default;
+}
+
+.avatar {
+    position: relative;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    border: 1px solid #294961;
+    border-radius: 50%;
+    background: linear-gradient(#fafdff, #b8d0e2);
+    box-shadow: inset 0 0 0 1px white;
+}
+
+.avatar::before,
+.avatar::after {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #536d80;
+    content: "";
+}
+
+/* Cabeza y hombros del avatar predeterminado. */
+.avatar::before {
+    top: 4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.avatar::after {
+    bottom: -2px;
+    width: 17px;
+    height: 12px;
+    border-radius: 9px 9px 0 0;
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main>
+            <header>
+                <h1>AcademiaXYZ</h1>
+                <nav>
+                    <a href="./index.html">Inicio</a>
+					<a href="./login.html">Iniciar Sesion</a>
+                    <a class="enlace-vista" role="link" aria-disabled="true">Vista</a>
+                    <span class="avatar" role="img" aria-label="Perfil sin sesión"></span>
+                </nav>
+            </header>
+            <section>
+                <form id="formulario">
+                    <div class="group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" />
+                    </div>
+                    <div class="group">
+                        <label for="correo">Correo</label>
+                        <input type="email" id="correo" />
+                    </div>
+                    <div class="group">
+                        <label for="telefono">Telefono</label>
+                        <input type="text" id="telefono" />
+                    </div>
+                    <div class="group">
+                        <label for="clase">Clase de interes</label>
+                        <select id="clase">
+                            <option value="">Selecciona un curso</option>
+                            <option value="maker">Robotica Maker</option>
+                            <option value="dev360-junior">
+                                Developer 360 Junior
+                            </option>
+                            <option value="dev360">Developer 360</option>
+                            <option value="hdc">Heroes del Codigo</option>
+                            <option value="gamedev">Game Developer</option>
+                            <option value="explorador">
+                                Exploradores STEAM
+                            </option>
+                        </select>
+                    </div>
+                    <button>Enviar</button>
+                </form>
+            </section>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="./script.js"></script>
+        <script>
+            const formulario = document.getElementById("formulario");
+            const nombre = document.getElementById("nombre");
+            const correo = document.getElementById("correo");
+            const telefono = document.getElementById("telefono");
+            const clase = document.getElementById("clase");
+
+            formulario.onsubmit = function (event) {
+                event.preventDefault();
+                if (
+                    nombre.value.trim() == " " ||
+                    correo.value.trim() == " " ||
+                    telefono.value.trim() == " " ||
+                    clase.value.trim() == ""
+                ) {
+                    alert("Ingrese todos los datos.");
+                    return
+                }
+            }
+
+            inscribir (
+                nombre.value,
+                correo.value,
+                telefono.value,
+                clase.value,
+            )
+
+		</script>
+    </body>
+</html>
